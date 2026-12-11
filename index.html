@@ -977,20 +977,50 @@ const WARMUP = {
 };
 
 const WORKOUTS_BLOCK1 = [
+  // New Foundation videos (YouTube, unlisted), kept here for Workouts B and C:
+  //   Upper Body Warm-up G95HC3WzMAI · Upper Weeks 1-4 aKCPrlW_9X8 · Upper Weeks 5-8 pzW1bs-qTbE · Ab Finisher 2 Zal34vJaIoc
+  //   Full Body Warm-up YbMbxc8ZQ6Q · Full Weeks 1-4 1izzktwR5Qc · Full Weeks 5-8 fmfL6iEJkxQ · Ab Finisher 3 8R2HRKs9P4A
+  //   Foundation Complete y2UFaGnUZgk
+  // ── WORKOUT A · LOWER BODY (Foundation, no gym equipment) ──
+  // Kim demonstrates every move in one video per phase; women log sets below it.
+  // Paste each YouTube video ID between the quotes. Until then the video shows "Video coming soon".
+  // Sets follow the Foundation plan: weeks 1-2 = 2 sets, weeks 3-7 = 3 sets, week 8 = 2 sets
+  // (an exercise with its own "sets" number keeps that number every week).
   {
-    id:"back-quads", name:"Back & Quads", tag:"Workout A", emoji:"🏋️",
-    exercises:[
-      {id:"bq1",name:"Dumbbell Front Squat",                   videoId:"pXPA-Gb8DXk",         sets:3,reps:"12",   rest:60, note:"Hold dumbbells at shoulder height, palms facing in. Chest tall, weight in heels. Drive up through the floor."},
-      {id:"bq2",name:"Kettlebell Plie Squat",                  videoId:"pXPA-Gb8DXk",          sets:3,reps:"12",   rest:60, note:"Feet wide, toes turned out. Hold kettlebell between legs. Sit straight down, knees tracking over toes. Squeeze glutes at the top."},
-      {id:"bq3",name:"Lat Pulldown",                           videoId:"q3HJFNFsO1E",           sets:3,reps:"10-12",rest:60, note:"Grip just outside shoulder width. Pull bar to upper chest, elbows drive down and back. Control the return - do not let it yank you up."},
-      {id:"bq4",name:"Front Foot Elevated Split Squat",        videoId:"oGi1X2RPbYE",                  sets:3,reps:"10ea", rest:75, note:"Front foot on a step or plate. Most weight stays on the front leg. Lower slowly, knee stays in line with your second toe."},
-      {id:"bq5",name:"Single Arm Cable Row",                   videoId:"dJaaktgE1uk",           sets:3,reps:"12ea", rest:60, note:"Slight hinge forward, brace your core. Pull elbow straight back past your hip. Squeeze your shoulder blade at the end. No rotation in the torso."},
-      {id:"bq6",name:"Calf Raises",                            videoId:"z8FVHuB8-zM",            sets:3,reps:"15-20",rest:45, note:"Full range of motion - all the way up, all the way down. Pause at the top and feel the squeeze. Slow on the way down."},
-      {id:"bq7",name:"Straight Arm Pulldown",                  videoId:"7mSgU5lDFWA",        sets:3,reps:"12-15",rest:45, note:"Arms stay straight the whole time. Hinge slightly forward, drive the bar down toward your thighs using your lats. Feel the squeeze at the bottom."}
+    id:"back-quads", name:"Lower Body", tag:"Workout A", emoji:"🏋️",
+    videoBlock:true,
+    warmup:{
+      name:"Lower Body Warm-up", videoId:"jcpWAjz_1qs", seconds:342,
+      equipment:"Mat, mini band",
+      moves:["Cat-cow x8","90/90 hip switches x6/side","Glute bridge x10","Monster walks 10 steps each way","Squat to overhead reach x8"]
+    },
+    phases:[
+      { fromWeek:1, toWeek:4, name:"Lower Body · Weeks 1–4", videoId:"Xq4ojF4KP_4", seconds:524,
+        exercises:[
+          {id:"lb1a",name:"Goblet Squat to Chair",   reps:"10-12",   rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell, chair", swap:"No DB: bodyweight, 3-sec lowering and 2-sec pause", note:"Sit back to the chair on a slow 3-count, pause, then drive up."},
+          {id:"lb1b",name:"Romanian Deadlift",       reps:"10-12",   rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells", swap:"No DB: band RDL standing on the band. Neither: single-leg RDL with reach", note:"Dumbbells slide down your thighs with a flat back. Feel the hamstrings load."},
+          {id:"lb1c",name:"Split Squat",             reps:"8-10ea",  rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells", swap:"No DB: bodyweight, hands on hips", note:"Front knee stays over your midfoot. Lower straight down."},
+          {id:"lb1d",name:"Banded Glute Bridge",     reps:"12",      rest:"45-60", tempo:"3-1-1", equipment:"Mat, mini band", swap:"No band: 3-sec hold at the top", note:"Press knees out into the band and squeeze your glutes at the top."},
+          {id:"lb1e",name:"Side-lying Banded Clam",  reps:"15ea", sets:2, rest:"45-60", equipment:"Mat, mini band", swap:"No band: side-lying leg raise", note:"Hips stay stacked. Open the top knee without rolling back."}
+        ] },
+      { fromWeek:5, toWeek:8, name:"Lower Body · Weeks 5–8", videoId:"QA_9CDHWJ3M", seconds:372,
+        exercises:[
+          {id:"lb5a",name:"Goblet Squat, 2-sec Pause",reps:"10-12",  rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell", swap:"No DB: bodyweight, 3-sec down", note:"No chair now. Hold the bottom for 2 seconds at full depth."},
+          {id:"lb5b",name:"B-stance RDL",            reps:"10-12",   rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells or a long band", swap:"Band option shown in the video. Neither: single-leg RDL with reach", note:"Back heel up, weight mostly on the front foot. Hinge with a flat back."},
+          {id:"lb5c",name:"Reverse Lunge",           reps:"8-10ea",  rest:"45-60", tempo:"3-1-1", equipment:"Bodyweight or 2 dumbbells", swap:"Bodyweight", note:"Step back softly, back knee lowers under your hip."},
+          {id:"lb5d",name:"Banded Lateral Walk",     reps:"15 steps each way", sets:2, rest:"45-60", equipment:"Mini band", swap:"No band: side-lying leg raise, 2-sec hold", note:"Stay low and keep tension on the band the whole time."},
+          {id:"lb5e",name:"Single-leg Glute Bridge", reps:"12",      rest:"45-60", tempo:"3-1-1", equipment:"Mat", swap:"None needed", note:"Hips stay level. Drive through the heel of the working leg."}
+        ] }
     ],
-    abs:[
-      {id:"bqa1",name:"Plank",                                 videoId:"EjMf5zU0Ojw",                  sets:3,reps:"45sec",rest:30, note:"Neutral spine from head to heel. Squeeze your glutes and abs at the same time. Breathe slow and steady. Do not let your hips sag."}
-    ]
+    finisher:{
+      name:"Ab Finisher 1", videoId:"u_CMecxPRnU", seconds:250, rounds:2,
+      exercises:[
+        {id:"lbab1",name:"360 Breathing on Back",  reps:"5 breaths", rest:"-", equipment:"Mat", note:"Hands on your lower ribs. Breathe into your sides and back."},
+        {id:"lbab2",name:"Dead Bug",               reps:"6ea",       rest:"-", equipment:"Mat", swap:"Easier: heel taps only", note:"Low back stays down on the mat the whole time."},
+        {id:"lbab3",name:"Side Plank from Knees",  reps:"20s ea",    rest:"-", equipment:"Mat", note:"Hips stacked, body in one line from knees to head."},
+        {id:"lbab4",name:"Bird Dog",               reps:"6ea",       rest:"-", equipment:"Mat", note:"Reach long, keep your hips level."}
+      ]
+    }
   },
   {
     id:"hamstrings-chest", name:"Hamstrings & Chest", tag:"Workout B", emoji:"💪",
@@ -1036,7 +1066,7 @@ const PROGRAMS = [
     totalWeeks: 8,
     workouts: WORKOUTS_BLOCK1,
     welcomeVideo: {
-      videoId: "5o9nYwg2g9w",
+      videoId: "Yk6UhckK3T8",
       title: "Welcome to Foundation Block",
       sub: "Watch this before you start. Everything you need to know about the next 8 weeks."
     },
@@ -1067,6 +1097,45 @@ const PROGRAMS = [
   //   customHabits:[{ id:"sauna", emoji:"🧖", name:"Sauna", type:"weekly", weeklyGoal:3 }]
   // }
 ];
+
+// ----------------------------------------------------------------
+// VIDEO-BLOCK WORKOUTS (warm-up video -> phase demo video + logged sets -> ab finisher)
+// ----------------------------------------------------------------
+var PHASE_NOTES = { 5:"Weeks 5-6: add a 2-sec pause at the hardest point of each rep.", 6:"Weeks 5-6: add a 2-sec pause at the hardest point of each rep.", 7:"Week 7: top of the rep range, or the harder version.", 8:"Week 8: 2 easier sets. Recover before the Strength block." };
+function foundationSets(week) { return (week <= 2 || week >= 8) ? 2 : 3; }
+function workoutPhase(w, week) {
+  if (!w || !w.phases) return null;
+  var wk = week || 1;
+  return w.phases.find(function(p){ return wk >= p.fromWeek && wk <= p.toWeek; }) || w.phases[w.phases.length - 1];
+}
+function phaseLabel(p) { return p ? "Weeks " + p.fromWeek + "–" + p.toWeek : ""; }
+function vidLength(sec) { return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0"); }
+
+// Builds the workout for a given program week, in the shape the session screen uses.
+function resolveWorkout(w, week) {
+  if (!w || !w.videoBlock) return w;
+  var wk = week || 1, p = workoutPhase(w, wk), setsWk = foundationSets(wk);
+  function withSets(list, fixed) { return list.map(function(ex){ return Object.assign({}, ex, { sets: fixed || ex.sets || setsWk }); }); }
+  return {
+    id: w.id, name: w.name, tag: w.tag, emoji: w.emoji, videoBlock: true,
+    phaseLabel: phaseLabel(p), weekNote: PHASE_NOTES[wk] || "",
+    warmup: { videoId: w.warmup.videoId, seconds: w.warmup.seconds, title: w.warmup.name,
+      sub: "Follow along with the video, then start your workout.", equipment: w.warmup.equipment, moves: w.warmup.moves },
+    phaseVideo: { id: "pv-" + w.id, name: p.name, videoId: p.videoId, seconds: p.seconds, step: "Watch first · " + phaseLabel(p) },
+    finisherVideo: { id: "fv-" + w.id, name: w.finisher.name, videoId: w.finisher.videoId, seconds: w.finisher.seconds, step: w.finisher.rounds + " rounds" },
+    exercises: withSets(p.exercises),
+    abs: withSets(w.finisher.exercises, w.finisher.rounds)
+  };
+}
+function sessionWarmup() { return (activeWorkout && activeWorkout.warmup) || WARMUP; }
+function warmupSeconds() { var wu = sessionWarmup(); return wu.seconds || (wu.defaultMinutes || 8) * 60; }
+
+function videoCardHTML(v, sub) {
+  return '<div class="ex-card" id="ec-' + v.id + '">' +
+    '<div class="vid-box"><div class="vid-placeholder" id="vp-' + v.id + '" onclick="loadVid(\'' + v.id + '\',\'' + (v.videoId || "") + '\')"><div class="vid-play">&#9654;</div><div class="vid-hint">Tap to play</div></div><div id="vd-' + v.id + '" style="display:none;position:absolute;inset:0;"></div></div>' +
+    '<div class="ex-body"><div class="ex-num">' + v.step + ' · ' + vidLength(v.seconds) + '</div><div class="ex-name">' + v.name + '</div>' +
+    (sub ? '<div class="ex-note" style="font-style:normal;margin-bottom:0;">' + sub + '</div>' : '') + '</div></div>';
+}
 
 // ================================================================
 // FIREBASE AUTH HELPERS
@@ -1788,8 +1857,8 @@ function renderWeekSheet() {
 
 function workoutEditForm(idx, days, today) {
   var l = S.log[idx];
-  var def = (activeProgram().workouts || []).find(function(w){ return w.id === l.workoutId; });
-  var exList = def ? def.exercises.concat(def.abs || []) : [];
+  var def = resolveWorkout((activeProgram().workouts || []).find(function(w){ return w.id === l.workoutId; }), l.weekNum);
+  var exList = (def && def.exercises) ? def.exercises.concat(def.abs || []) : [];
   var data = l.exerciseData || {};
   // include any logged exercise not in the current workout plan
   Object.keys(data).forEach(function(id){ if (!exList.some(function(e){ return e.id === id; })) exList.push({ id: id, name: data[id].name }); });
@@ -1967,6 +2036,7 @@ function renderWorkoutCards() {
       '<button class="resume-discard" onclick="discardSavedSession()">Discard</button></div>';
   }
   container.innerHTML = resumeHTML + prog.workouts.map(function(w) {
+    w = resolveWorkout(w, S.currentWeek);
     var exArr = (w.exercises || []);
     var absArr = (w.abs || []);
     var count = todayLogs.filter(function(l){ return l.workoutId === w.id; }).length;
@@ -1978,7 +2048,7 @@ function renderWorkoutCards() {
     return '<div class="w-card' + (done ? " w-done" : "") + '" onclick="startWorkout(\'' + w.id + '\')" data-wid="' + w.id + '">' +
       '<div class="w-card-top">' +
       '<div class="w-card-icon" id="wicon-' + w.id + '"></div>' +
-      '<div class="w-card-info"><div class="w-card-tag">' + w.tag + '</div><div class="w-card-name">' + w.name + '</div><div class="w-card-meta">' + exArr.length + ' lifts &middot; ' + absArr.length + ' abs &middot; ' + totalSets + ' sets</div></div>' +
+      '<div class="w-card-info"><div class="w-card-tag">' + w.tag + '</div><div class="w-card-name">' + w.name + '</div><div class="w-card-meta">' + (w.videoBlock ? w.phaseLabel + ' &middot; ' : '') + exArr.length + ' lifts &middot; ' + absArr.length + ' abs &middot; ' + totalSets + ' sets</div></div>' +
       '<div class="w-card-arrow">' + arrow + '</div></div>' +
       '<div class="w-card-bar"><div class="w-card-bar-fill" style="width:' + (done?100:0) + '%"></div></div>' +
       (done ? '<div class="w-done-badge">' + badge + '</div>' : '') + '</div>';
@@ -1998,7 +2068,7 @@ function promptWorkoutPick() {
     return '<div class="w-card" style="margin-bottom:10px;" onclick="startWorkout(\'' + w.id + '\');closePickModal();">' +
       '<div class="w-card-top">' +
       '<div class="w-card-icon" id="picon-' + w.id + '"></div>' +
-      '<div class="w-card-info"><div class="w-card-tag">' + w.tag + '</div><div class="w-card-name">' + w.name + '</div><div class="w-card-meta">' + (w.exercises||[]).length + ' lifts + abs</div></div>' +
+      '<div class="w-card-info"><div class="w-card-tag">' + w.tag + '</div><div class="w-card-name">' + w.name + '</div><div class="w-card-meta">' + (resolveWorkout(w, S.currentWeek).exercises||[]).length + ' lifts + abs</div></div>' +
       '<div class="w-card-arrow">&#8250;</div></div></div>';
   }).join("");
   prog.workouts.forEach(function(w) {
@@ -2230,6 +2300,7 @@ function startWorkout(wId) {
   }
   activeWorkout = prog.workouts.find(function(w){ return w.id === wId; });
   if (!activeWorkout) return;
+  activeWorkout = resolveWorkout(activeWorkout, resuming && S.activeSession.weekNum ? S.activeSession.weekNum : S.currentWeek);
   if (!resuming) {
     S.sessionSets = {};
     activeWorkout.exercises.concat(activeWorkout.abs).forEach(function(ex) {
@@ -2238,7 +2309,7 @@ function startWorkout(wId) {
     S.activeSession = { workoutId: wId, date: todayKey(), weekNum: S.currentWeek, warmupDone: false, doneEx: [] };
   }
   warmupDone = false;
-  timerLeft = WARMUP.defaultMinutes * 60;
+  timerLeft = warmupSeconds();
   timerTotal = timerLeft;
   clearInterval(timerInterval);
   openSetIdx = {};
@@ -2303,6 +2374,7 @@ function finishSavedSession() {
   var prog = activeProgram();
   activeWorkout = prog.workouts.find(function(w){ return w.id === S.activeSession.workoutId; });
   if (!activeWorkout) { clearSavedSession(); renderHome(); return; }
+  activeWorkout = resolveWorkout(activeWorkout, S.activeSession.weekNum || S.currentWeek);
   if (!confirm("Finish " + activeWorkout.name + " now with the " + sessionSetCount() + " sets you've logged?")) return;
   finishSession();
 }
@@ -2317,9 +2389,12 @@ function discardSavedSession() {
 function renderSession() {
   var w = activeWorkout;
   document.getElementById("sessionTitle").textContent = w.name;
-  document.getElementById("sessionSub").textContent = w.tag + " - Warm-Up then " + w.exercises.length + " lifts + abs";
-  var mainHTML = w.exercises.map(function(ex,i){ return exCardHTML(ex,i,w.exercises.length,"Lift"); }).join("");
-  var absHTML = '<div class="abs-section"><div class="abs-title">Core Finisher</div>' + w.abs.map(function(ex,i){ return exCardHTML(ex,i,w.abs.length,"Core"); }).join("") + "</div>";
+  document.getElementById("sessionSub").textContent = w.tag + (w.videoBlock ? " - " + w.phaseLabel : "") + " - Warm-Up then " + w.exercises.length + " lifts + abs";
+  var mainHTML = (w.videoBlock ? videoCardHTML(w.phaseVideo, "Kim demonstrates every move. Watch it, then log your sets below." + (w.weekNote ? "<br><b>" + w.weekNote + "</b>" : "")) : "") +
+    w.exercises.map(function(ex,i){ return exCardHTML(ex,i,w.exercises.length,"Lift"); }).join("");
+  var absHTML = '<div class="abs-section"><div class="abs-title">' + (w.videoBlock ? w.finisherVideo.name : 'Core Finisher') + '</div>' +
+    (w.videoBlock ? videoCardHTML(w.finisherVideo, "Watch it, then log each round below.") : "") +
+    w.abs.map(function(ex,i){ return exCardHTML(ex,i,w.abs.length,"Core"); }).join("") + "</div>";
   document.getElementById("exList").innerHTML = buildWarmupHTML() + mainHTML + absHTML +
     '<div class="finish-banner" id="finishBanner"><div class="finish-title">Session Complete!</div><div class="finish-sub">You showed up. That is the whole game.</div><button class="finish-btn" onclick="finishSession()">Save & Go Home</button></div>' +
     '<div class="finish-early"><button onclick="finishEarly()">Finish workout now</button><div>Saves the sets you\'ve logged so far.</div></div>';
@@ -2329,22 +2404,24 @@ function renderSession() {
 }
 
 function buildWarmupHTML() {
+  var WU = sessionWarmup();
   return '<div class="warmup-card" id="warmupCard">' +
     '<div class="wu-vid-box"><div class="wu-placeholder" id="wuPlaceholder" onclick="loadWarmupVid()"><div class="vid-play">&#9654;</div><div class="vid-hint">Tap to play warm-up</div></div><div id="wuVidFrame" style="display:none;position:absolute;inset:0;"></div></div>' +
-    '<div class="wu-body"><div class="wu-tag">Before Every Session</div><div class="wu-title">' + WARMUP.title + '</div><div class="wu-sub">' + WARMUP.sub + '</div>' +
-    (WARMUP.equipment ? '<div class="ex-equip" style="margin-top:10px;"><span class="ex-equip-k">Equipment</span><span class="ex-equip-v">' + WARMUP.equipment + '</span></div>' : '') +
-    '<div class="timer-row"><div class="timer-display" id="timerDisplay">8:00</div><div><div class="timer-adj"><button class="adj-btn" onclick="adjustTimer(-60)">-</button><button class="adj-btn" onclick="adjustTimer(60)">+</button></div><div class="timer-hint">Adjust min</div></div></div>' +
+    '<div class="wu-body"><div class="wu-tag">Before Every Session</div><div class="wu-title">' + WU.title + '</div><div class="wu-sub">' + WU.sub + '</div>' +
+    (WU.equipment ? '<div class="ex-equip" style="margin-top:10px;"><span class="ex-equip-k">Equipment</span><span class="ex-equip-v">' + WU.equipment + '</span></div>' : '') +
+    '<div class="timer-row"><div class="timer-display" id="timerDisplay">' + fmt(warmupSeconds()) + '</div><div><div class="timer-adj"><button class="adj-btn" onclick="adjustTimer(-60)">-</button><button class="adj-btn" onclick="adjustTimer(60)">+</button></div><div class="timer-hint">Adjust min</div></div></div>' +
     '<div class="timer-track"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>' +
-    '<div class="ex-note">"' + WARMUP.note + '"</div>' +
+    '<div class="ex-note"' + (WU.moves ? ' style="font-style:normal;">' + WU.moves.join(" · ") : '>"' + WU.note + '"') + '</div>' +
     '<div class="wu-btns" style="margin-top:12px;"><button class="wu-btn" id="wuStartBtn" onclick="toggleTimer()">&#9654; Start Timer</button><button class="wu-btn primary" id="wuDoneBtn" onclick="completeWarmup()">Warm-Up Done</button></div>' +
     '</div></div>';
 }
 
 function loadWarmupVid() {
-  if (!WARMUP.videoId) { showToast("Add your YouTube video ID to WARMUP.videoId"); return; }
+  var WU = sessionWarmup();
+  if (!WU.videoId) { showToast("Video coming soon"); return; }
   document.getElementById("wuPlaceholder").style.display = "none";
   var f = document.getElementById("wuVidFrame"); f.style.display = "block";
-  f.innerHTML = '<iframe src="https://www.youtube.com/embed/' + WARMUP.videoId + '?autoplay=1&rel=0&modestbranding=1" allow="autoplay;fullscreen" allowfullscreen></iframe>';
+  f.innerHTML = '<iframe src="https://www.youtube.com/embed/' + WU.videoId + '?autoplay=1&rel=0&modestbranding=1" allow="autoplay;fullscreen" allowfullscreen></iframe>';
 }
 
 function fmt(s) { return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
@@ -2407,11 +2484,12 @@ function exCardHTML(ex, i, total, label) {
   var bubbles = Array(ex.sets).fill(0).map(function(_,si) {
     return '<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div class="set-bub" id="sb-' + ex.id + '-' + si + '" onclick="openSetDetail(\'' + ex.id + '\',' + si + ')">' + (si+1) + '</div><div class="set-saved-info" id="si-' + ex.id + '-' + si + '"></div></div>';
   }).join("");
-  return '<div class="ex-card" id="ec-' + ex.id + '">' +
-    '<div class="vid-box"><div class="vid-placeholder" id="vp-' + ex.id + '" onclick="loadVid(\'' + ex.id + '\',\'' + ex.videoId + '\')"><div class="vid-play">&#9654;</div><div class="vid-hint">Tap for demo</div></div><div id="vd-' + ex.id + '" style="display:none;position:absolute;inset:0;"></div></div>' +
+  return '<div class="ex-card" id="ec-' + ex.id + '">' + (ex.videoId === undefined ? '' :
+    '<div class="vid-box"><div class="vid-placeholder" id="vp-' + ex.id + '" onclick="loadVid(\'' + ex.id + '\',\'' + ex.videoId + '\')"><div class="vid-play">&#9654;</div><div class="vid-hint">Tap for demo</div></div><div id="vd-' + ex.id + '" style="display:none;position:absolute;inset:0;"></div></div>') +
     '<div class="ex-body"><div class="ex-num">' + label + ' ' + (i+1) + ' of ' + total + '</div><div class="ex-name">' + ex.name + '</div>' +
-    '<div class="ex-specs"><div class="spec-item"><div class="spec-v">' + ex.sets + '</div><div class="spec-k">Sets</div></div><div class="spec-item"><div class="spec-v">' + ex.reps + '</div><div class="spec-k">Reps</div></div><div class="spec-item"><div class="spec-v">' + ex.rest + 's</div><div class="spec-k">Rest</div></div></div>' +
+    '<div class="ex-specs"><div class="spec-item"><div class="spec-v">' + ex.sets + '</div><div class="spec-k">Sets</div></div><div class="spec-item"><div class="spec-v">' + ex.reps + '</div><div class="spec-k">Reps</div></div><div class="spec-item"><div class="spec-v">' + (ex.rest === "-" ? "-" : ex.rest + 's') + '</div><div class="spec-k">Rest</div></div>' + (ex.tempo ? '<div class="spec-item"><div class="spec-v">' + ex.tempo + '</div><div class="spec-k">Tempo</div></div>' : '') + '</div>' +
     (exerciseEquipment(ex) ? '<div class="ex-equip"><span class="ex-equip-k">Equipment</span><span class="ex-equip-v">' + exerciseEquipment(ex) + '</span></div>' : '') +
+    (ex.swap ? '<div class="ex-equip"><span class="ex-equip-k">Swap</span><span class="ex-equip-v">' + ex.swap + '</span></div>' : '') +
     '<div class="ex-note">"' + ex.note + '"</div>' +
     '<div class="sets-lbl">Tap a set to log reps and weight</div><div class="sets-row">' + bubbles + '</div>' +
     '<div class="set-detail" id="sd-' + ex.id + '">' +
@@ -2422,6 +2500,7 @@ function exCardHTML(ex, i, total, label) {
 }
 
 function loadVid(exId, videoId) {
+  if (!videoId) { showToast("Video coming soon"); return; }
   document.getElementById("vp-" + exId).style.display = "none";
   var v = document.getElementById("vd-" + exId); v.style.display = "block";
   v.innerHTML = '<iframe src="https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&modestbranding=1" allow="autoplay;fullscreen" allowfullscreen></iframe>';
@@ -2590,14 +2669,6 @@ function renderCoachTab() {
 
 // ── EQUIPMENT per exercise (fill in from Kim's list; blank = hidden) ──
 var EQUIPMENT = {
-  bq1: "1 heavy dumbbell",
-  bq2: "1 heavy kettlebell",
-  bq3: "Lat bar on a cable/pulley machine; substitute with an overhead band if you don’t have access to a cable/pulley machine",
-  bq4: "2 medium-weight dumbbells, 1 flat plate or small step to elevate the front foot",
-  bq5: "1 D-handle on a cable/pulley machine; substitute with a band if you don’t have access to a cable/pulley machine",
-  bq6: "2 medium-weight dumbbells",
-  bq7: "Small straight bar or multi-grip curl bar on a cable/pulley machine; substitute with a band if you don’t have access to a cable/pulley machine",
-  bqa1: "Exercise floor mat",
   hc1: "2 medium- to heavy-weight dumbbells",
   hc2: "2 light- to medium-weight dumbbells",
   hc3: "2 medium- to heavy-weight dumbbells",
