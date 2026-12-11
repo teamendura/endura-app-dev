@@ -1067,7 +1067,7 @@ const PROGRAMS = [
     workouts: WORKOUTS_BLOCK1,
     welcomeVideo: {
       videoId: "Yk6UhckK3T8",
-      title: "Welcome to Foundation Block",
+      title: "Welcome to Endura Rise Foundation Block",
       sub: "Watch this before you start. Everything you need to know about the next 8 weeks."
     },
     coachNotes: [
@@ -1447,7 +1447,23 @@ function activeProgram() {
   return PROGRAMS.find(function(p){ return p.id === S.activeProgramId; }) || PROGRAMS[0];
 }
 
+// DEV-ONLY PREVIEW: on endura-app-dev, add ?week=6 to the link to see that program week.
+// Ignored on the live app. Workouts saved while previewing are logged to the preview week.
+function previewWeek() {
+  if (location.pathname.indexOf("endura-app-dev") === -1) return 0;
+  var m = location.search.match(/[?&]week=(\d+)/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+function showPreviewBadge(wk) {
+  if (document.getElementById("previewBadge")) return;
+  var b = document.createElement("div"); b.id = "previewBadge";
+  b.textContent = "Dev preview · Week " + wk;
+  b.style.cssText = "position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translateX(-50%);z-index:9999;background:#b04a3a;color:#fff;font-size:14px;letter-spacing:.08em;padding:4px 12px;border-radius:999px;pointer-events:none;";
+  document.body.appendChild(b);
+}
 function calcCurrentWeek() {
+  var pw = previewWeek();
+  if (pw) { showPreviewBadge(Math.min(activeProgram().totalWeeks, Math.max(1, pw))); return Math.min(activeProgram().totalWeeks, Math.max(1, pw)); }
   var start = new Date(S.programStartDate + "T12:00:00");
   var diff = Math.floor((Date.now() - start) / 86400000);
   return Math.min(activeProgram().totalWeeks, Math.max(1, Math.floor(diff/7) + 1));
