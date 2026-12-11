@@ -976,82 +976,96 @@ const WARMUP = {
   note: "Move through each sequence with intention. This is where injury prevention lives."
 };
 
+// ----------------------------------------------------------------
+// FOUNDATION BLOCK WORKOUTS (no gym equipment: mat, 2 dumbbells, bands)
+// Each exercise has its own YouTube demo (videoId). Women log sets on each card.
+// Sets follow the Foundation plan: weeks 1-2 = 2 sets, weeks 3-7 = 3 sets, week 8 = 2 sets.
+// An exercise with its own "sets" number keeps it every week. A blank videoId shows "Video coming soon".
+// ----------------------------------------------------------------
 const WORKOUTS_BLOCK1 = [
-  // New Foundation videos (YouTube, unlisted), kept here for Workouts B and C:
-  //   Upper Body Warm-up G95HC3WzMAI · Upper Weeks 1-4 aKCPrlW_9X8 · Upper Weeks 5-8 pzW1bs-qTbE · Ab Finisher 2 Zal34vJaIoc
-  //   Full Body Warm-up YbMbxc8ZQ6Q · Full Weeks 1-4 1izzktwR5Qc · Full Weeks 5-8 fmfL6iEJkxQ · Ab Finisher 3 8R2HRKs9P4A
-  //   Foundation Complete y2UFaGnUZgk
-  // ── WORKOUT A · LOWER BODY (Foundation, no gym equipment) ──
-  // Kim demonstrates every move in one video per phase; women log sets below it.
-  // Paste each YouTube video ID between the quotes. Until then the video shows "Video coming soon".
-  // Sets follow the Foundation plan: weeks 1-2 = 2 sets, weeks 3-7 = 3 sets, week 8 = 2 sets
-  // (an exercise with its own "sets" number keeps that number every week).
   {
     id:"back-quads", name:"Lower Body", tag:"Workout A", emoji:"🏋️",
     videoBlock:true,
-    warmup:{
-      name:"Lower Body Warm-up", videoId:"jcpWAjz_1qs", seconds:342,
-      equipment:"Mat, mini band",
-      moves:["Cat-cow x8","90/90 hip switches x6/side","Glute bridge x10","Monster walks 10 steps each way","Squat to overhead reach x8"]
-    },
+    warmup:{ name:"Lower Body Warm-up", videoId:"_6KLrevtz6A", seconds:337, equipment:"Mat, mini band",
+      moves:["Cat-cow x8","90/90 hip switches x6/side","Glute bridge x10","Monster walks 10 steps each way","Squat to overhead reach x8"] },
     phases:[
-      { fromWeek:1, toWeek:4, name:"Lower Body · Weeks 1–4", videoId:"Xq4ojF4KP_4", seconds:524,
-        exercises:[
-          {id:"lb1a",name:"Goblet Squat to Chair",   reps:"10-12",   rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell, chair", swap:"No DB: bodyweight, 3-sec lowering and 2-sec pause", note:"Sit back to the chair on a slow 3-count, pause, then drive up."},
-          {id:"lb1b",name:"Romanian Deadlift",       reps:"10-12",   rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells", swap:"No DB: band RDL standing on the band. Neither: single-leg RDL with reach", note:"Dumbbells slide down your thighs with a flat back. Feel the hamstrings load."},
-          {id:"lb1c",name:"Split Squat",             reps:"8-10ea",  rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells", swap:"No DB: bodyweight, hands on hips", note:"Front knee stays over your midfoot. Lower straight down."},
-          {id:"lb1d",name:"Banded Glute Bridge",     reps:"12",      rest:"45-60", tempo:"3-1-1", equipment:"Mat, mini band", swap:"No band: 3-sec hold at the top", note:"Press knees out into the band and squeeze your glutes at the top."},
-          {id:"lb1e",name:"Side-lying Banded Clam",  reps:"15ea", sets:2, rest:"45-60", equipment:"Mat, mini band", swap:"No band: side-lying leg raise", note:"Hips stay stacked. Open the top knee without rolling back."}
-        ] },
-      { fromWeek:5, toWeek:8, name:"Lower Body · Weeks 5–8", videoId:"QA_9CDHWJ3M", seconds:372,
-        exercises:[
-          {id:"lb5a",name:"Goblet Squat, 2-sec Pause",reps:"10-12",  rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell", swap:"No DB: bodyweight, 3-sec down", note:"No chair now. Hold the bottom for 2 seconds at full depth."},
-          {id:"lb5b",name:"B-stance RDL",            reps:"10-12",   rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells or a long band", swap:"Band option shown in the video. Neither: single-leg RDL with reach", note:"Back heel up, weight mostly on the front foot. Hinge with a flat back."},
-          {id:"lb5c",name:"Reverse Lunge",           reps:"8-10ea",  rest:"45-60", tempo:"3-1-1", equipment:"Bodyweight or 2 dumbbells", swap:"Bodyweight", note:"Step back softly, back knee lowers under your hip."},
-          {id:"lb5d",name:"Banded Lateral Walk",     reps:"15 steps each way", sets:2, rest:"45-60", equipment:"Mini band", swap:"No band: side-lying leg raise, 2-sec hold", note:"Stay low and keep tension on the band the whole time."},
-          {id:"lb5e",name:"Single-leg Glute Bridge", reps:"12",      rest:"45-60", tempo:"3-1-1", equipment:"Mat", swap:"None needed", note:"Hips stay level. Drive through the heel of the working leg."}
-        ] }
+      { fromWeek:1, toWeek:4, exercises:[
+        {id:"lb1a",name:"Goblet Squat to Chair",  videoId:"cZS75QjBGuM", reps:"10-12",  rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell, chair", swap:"No DB: bodyweight, 3-sec lowering and 2-sec pause", note:"Sit back to the chair on a slow 3-count, pause, then drive up."},
+        {id:"lb1b",name:"Romanian Deadlift",      videoId:"HhTOx5qByCg", reps:"10-12",  rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells", swap:"No DB: band RDL standing on the band. Neither: single-leg RDL with reach", note:"Dumbbells slide down your thighs with a flat back. Feel the hamstrings load."},
+        {id:"lb1c",name:"Split Squat",            videoId:"k-6sEc3iYlc", reps:"8-10ea", rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells", swap:"No DB: bodyweight, hands on hips", note:"Front knee stays over your midfoot. Lower straight down."},
+        {id:"lb1d",name:"Banded Glute Bridge",    videoId:"1u3im9OoX5s", reps:"12",     rest:"45-60", tempo:"3-1-1", equipment:"Mat, mini band", swap:"No band: 3-sec hold at the top", note:"Press knees out into the band and squeeze your glutes at the top."},
+        {id:"lb1e",name:"Side-lying Banded Clam", videoId:"oA8Ty7aM4m0", reps:"15ea", sets:2, rest:"45-60", equipment:"Mat, mini band", swap:"No band: side-lying leg raise", note:"Hips stay stacked. Open the top knee without rolling back."}
+      ] },
+      { fromWeek:5, toWeek:8, exercises:[
+        {id:"lb5a",name:"Goblet Squat, 2-sec Pause",videoId:"Aism_BjPo0M", reps:"10-12", rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell", swap:"No DB: bodyweight, 3-sec down", note:"No chair now. Hold the bottom for 2 seconds at full depth."},
+        {id:"lb5b",name:"B-stance RDL",           videoId:"BdDheslfu2U", altVideo:{label:"Band option", videoId:"tWjJGJPCFAM"}, reps:"10-12", rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells or a long band", swap:"Band option: tap the button below. Neither: single-leg RDL with reach", note:"Back heel up, weight mostly on the front foot. Hinge with a flat back."},
+        {id:"lb5c",name:"Reverse Lunge",          videoId:"clE_HBzcIyY", reps:"8-10ea", rest:"45-60", tempo:"3-1-1", equipment:"Bodyweight or 2 dumbbells", swap:"Bodyweight", note:"Step back softly, back knee lowers under your hip."},
+        {id:"lb5d",name:"Banded Lateral Walk",    videoId:"VcIqAKdFyAU", reps:"15 steps each way", sets:2, rest:"45-60", equipment:"Mini band", swap:"No band: side-lying leg raise, 2-sec hold", note:"Stay low and keep tension on the band the whole time."},
+        {id:"lb5e",name:"Single-leg Glute Bridge",videoId:"vRKAIr3Eu9g", reps:"12",     rest:"45-60", tempo:"3-1-1", equipment:"Mat", swap:"None needed", note:"Hips stay level. Drive through the heel of the working leg."}
+      ] }
     ],
-    finisher:{
-      name:"Ab Finisher 1", videoId:"u_CMecxPRnU", seconds:250, rounds:2,
-      exercises:[
-        {id:"lbab1",name:"360 Breathing on Back",  reps:"5 breaths", rest:"-", equipment:"Mat", note:"Hands on your lower ribs. Breathe into your sides and back."},
-        {id:"lbab2",name:"Dead Bug",               reps:"6ea",       rest:"-", equipment:"Mat", swap:"Easier: heel taps only", note:"Low back stays down on the mat the whole time."},
-        {id:"lbab3",name:"Side Plank from Knees",  reps:"20s ea",    rest:"-", equipment:"Mat", note:"Hips stacked, body in one line from knees to head."},
-        {id:"lbab4",name:"Bird Dog",               reps:"6ea",       rest:"-", equipment:"Mat", note:"Reach long, keep your hips level."}
-      ]
-    }
+    finisher:{ name:"Ab Finisher 1", videoId:"3xtiPpT7L6k", seconds:244, rounds:2, exercises:[
+      {id:"lbab1",name:"360 Breathing on Back", reps:"5 breaths", rest:"-", equipment:"Mat", note:"Hands on your lower ribs. Breathe into your sides and back."},
+      {id:"lbab2",name:"Dead Bug",              reps:"6ea",       rest:"-", equipment:"Mat", swap:"Easier: heel taps only", note:"Low back stays down on the mat the whole time."},
+      {id:"lbab3",name:"Side Plank from Knees", reps:"20s ea",    rest:"-", equipment:"Mat", note:"Hips stacked, body in one line from knees to head."},
+      {id:"lbab4",name:"Bird Dog",              reps:"6ea",       rest:"-", equipment:"Mat", note:"Reach long, keep your hips level."}
+    ] }
   },
   {
-    id:"hamstrings-chest", name:"Hamstrings & Chest", tag:"Workout B", emoji:"💪",
-    exercises:[
-      {id:"hc1",name:"Dumbbell Deadlift",                      videoId:"179NtBe32eY",            sets:3,reps:"12",   rest:75, note:"Hinge at the hips, not the waist. Dumbbells stay close to your legs. Feel the hamstrings load on the way down. Drive hips forward to stand."},
-      {id:"hc2",name:"Dumbbell Chest Press",                   videoId:"ORnXgNhU8eA",         sets:3,reps:"10-12",rest:75, note:"Feet flat, lower back stays neutral. Lower dumbbells until elbows are at chest level. Press straight up. Full extension at the top."},
-      {id:"hc3",name:"Single Leg Dumbbell Romanian Deadlift",  videoId:"lm1Hx4BVu6U",                 sets:3,reps:"10ea", rest:75, note:"Soft bend in the standing knee. Hinge forward and let the free leg float back for balance. Feel the stretch in your hamstring. Return slow."},
-      {id:"hc4",name:"Dumbbell Incline Chest Flies",           videoId:"dvEADdhioaI",            sets:3,reps:"12",   rest:60, note:"Bench at 30-45 degrees. Arms slightly bent the whole time. Open wide until you feel the chest stretch. Squeeze on the way up like hugging a tree."},
-      {id:"hc5",name:"Exercise Ball Hamstring Curl",           videoId:"7oDviOTAEDI",          sets:3,reps:"12",   rest:60, note:"Hips up off the floor the entire set. Dig your heels into the ball and pull it toward you. Squeeze hamstrings hard at the top. Lower with control."},
-      {id:"hc6",name:"Pulley Decline Chest Fly",               videoId:"VGhb7yDRJIs",     sets:3,reps:"12-15",rest:60, note:"Cables set high. Arms slightly bent, pull down and together in a wide arc. Squeeze the lower chest at the bottom. Control on the way back up."}
+    id:"hamstrings-chest", name:"Upper Body", tag:"Workout B", emoji:"💪",
+    videoBlock:true,
+    warmup:{ name:"Upper Body Warm-up", videoId:"J7lsauAaKuU", seconds:433, equipment:"Mat, long band",
+      moves:["360 breathing 5 breaths","Band pull-apart x12","Scapular push-up x10","Open books x6/side","Floor angels x8","Arm circles x10 each way"] },
+    phases:[
+      { fromWeek:1, toWeek:4, intro:{ videoId:"xrXewp3oL7c", seconds:118 }, exercises:[
+        {id:"ub1a",name:"Incline Push-up",                  videoId:"6GD_UTkrbJs", reps:"8-12",   rest:"45-60", tempo:"3-1-1", equipment:"Couch or sturdy bench", swap:"Harder: floor push-up from knees or toes", note:"Straight body line. Elbows about 45 degrees from your body."},
+        {id:"ub1b",name:"Single-arm Row",                   videoId:"FeaotQQ_aPU", reps:"10-12ea",rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell, chair", swap:"No DB: band row, band under your feet or in the door", note:"Hand on the chair. Pull your elbow to your hip, no shrug."},
+        {id:"ub1c",name:"Dumbbell Chest Press",             videoId:"x4GadMbarSM", reps:"10-12",  rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells, mat", swap:"No DB: band chest press. No band: close-grip incline push-up", note:"Lying on the floor. Lower with control, press straight up."},
+        {id:"ub1d",name:"Band Pull-aparts",                 videoId:"J8iowbV0hBQ", reps:"15",     rest:"45-60", equipment:"Long band", swap:"No band: prone T raise x10", note:"Squeeze your shoulder blades together. Ribs stay down."},
+        {id:"ub1e",name:"Half-kneeling Overhead Press",     videoId:"MVnWvAZpviI", reps:"8-10ea", rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell, mat", swap:"No DB: band press. Neither: pike hold 20 sec", note:"Ribs down, glute of the back leg squeezed. Press straight overhead."}
+      ] },
+      { fromWeek:5, toWeek:8, intro:{ videoId:"F4ejskplmQo", seconds:43 }, exercises:[
+        {id:"ub5a",name:"Push-up",                          videoId:"9Pn15IR5J7A", reps:"8-12",   rest:"45-60", tempo:"3-1-1", equipment:"Mat, or a lower incline", swap:"Higher incline if needed", note:"Lower incline or from your knees. Keep a straight body line."},
+        {id:"ub5b",name:"Single-arm Row, 2-sec Squeeze",    videoId:"wKku1l0hJYM", reps:"10-12ea",rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell, chair", swap:"No DB: band row with a pause", note:"Hold the squeeze at the top for 2 seconds."},
+        {id:"ub5c",name:"Alternating Chest Press",          videoId:"d4OZ9Ekkr38", reps:"10-12",  rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells, mat", swap:"No DB: band press. Neither: close-grip push-up", note:"One arm presses while the other holds steady at the top."},
+        {id:"ub5d",name:"Seated Banded Y-Raise",            videoId:"5BFfLwfpRr0", reps:"15",     rest:"45-60", equipment:"Long band", swap:"No band: prone Y raise", note:"Sit tall and raise your arms into a Y. Shoulders stay down."},
+        {id:"ub5e",name:"Single-arm Overhead Press",        videoId:"5dvmAAdXj1Y", reps:"8-10ea", rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell", swap:"No DB: band press. Neither: pike hold 30 sec", note:"Tall-kneeling or standing. Ribs down, press straight up."}
+      ] }
     ],
-    abs:[
-      {id:"hca1",name:"Ab Leg Raises",                         videoId:"x10jR2kxkd0",             sets:3,reps:"12-15",rest:45, note:"Flat on your back, hands under your lower back for support. Keep legs straight or slightly bent. Lower slowly - do not let them drop. Exhale on the way up."}
-    ]
+    finisher:{ name:"Ab Finisher 2", videoId:"U9_z744i6O0", seconds:136, rounds:2, exercises:[
+      {id:"ubab1",name:"Forearm Plank",  reps:"20-30s", rest:"-", equipment:"Mat", swap:"From knees", note:"Squeeze glutes and abs. Hips level with your shoulders."},
+      {id:"ubab2",name:"Heel Taps",      reps:"10ea",   rest:"-", equipment:"Mat", swap:"Shorter range", note:"Low back stays down as each heel lowers to tap."},
+      {id:"ubab3",name:"Bear Hold",      reps:"15-20s", rest:"-", equipment:"Mat", swap:"Shorter hold", note:"Knees hover an inch off the mat."},
+      {id:"ubab4",name:"Reverse Crunch", reps:"8",      rest:"-", equipment:"Mat", swap:"Smaller range", note:"Curl your hips up off the mat, lower slowly."}
+    ] }
   },
   {
-    id:"glutes-arms", name:"Glutes & Arms", tag:"Workout C", emoji:"✨",
-    exercises:[
-      {id:"ga1",name:"Dumbbell Arnold Press",                  videoId:"TMDCykV1VbA",           sets:3,reps:"10-12",rest:60, note:"Start with palms facing you at shoulder height. As you press up, rotate palms forward. Full extension at the top. Controlled rotation on the way down."},
-      {id:"ga2",name:"Banded Hip Thrust with Abduction",       videoId:"V8lvF41RvWA",      sets:4,reps:"12",   rest:75, note:"Band just above knees. Drive through your heels, squeeze glutes hard at the top. Push your knees out against the band throughout the whole rep. Hold one second at the top."},
-      {id:"ga3",name:"Dumbbell Lateral Raises",                videoId:"dq09VLZHd2s",         sets:3,reps:"12-15",rest:45, note:"Slight bend in the elbows. Lead with your elbows, not your hands. Raise to shoulder height only. Lower slowly - 3 seconds down."},
-      {id:"ga4",name:"Pulley Glute Kickback",                  videoId:"qoDFmx0cX0U",        sets:3,reps:"15ea", rest:45, note:"Hinge slightly forward and brace your core. Drive your leg straight back and squeeze your glute fully at the top. Do not rotate your hips. Lower with control."},
-      {id:"ga5",name:"Plate Shoulder Front Raise",             videoId:"Dr-hiDAlzIw",      sets:3,reps:"12",   rest:45, note:"Hold the plate with both hands at hip height. Raise straight out in front to shoulder height. Keep arms nearly straight. Lower slowly."},
-      {id:"ga6",name:"Banded Lateral Monster Walk",            videoId:"isyTzjzW7_U",           sets:3,reps:"15ea", rest:45, note:"Band around ankles or just above knees. Stay in a quarter squat the entire time. Steps are wide and deliberate. Keep tension on the band - never let feet come fully together."},
-      {id:"ga7",name:"Seated Dumbbell Shoulder Fly",           videoId:"NGyfZaHVUX4",   sets:3,reps:"12-15",rest:45, note:"Hinge forward from your seat, chest nearly to your thighs. Arms slightly bent. Fly out to the sides - think leading with your elbows. Squeeze your rear delts at the top."},
-      {id:"ga8",name:"Dumbbell Bicep Curl",                    videoId:"uOxsLt6Ez-0",             sets:3,reps:"12",   rest:45, note:"Elbows stay pinned to your sides the whole time. Full extension at the bottom, squeeze hard at the top. No swinging. Slow and controlled."},
-      {id:"ga9",name:"Dumbbell Overhead Tricep Extension",     videoId:"UubRhQkeAyE",          sets:3,reps:"12",   rest:45, note:"Hold one dumbbell with both hands overhead. Keep elbows pointed forward, not flared. Lower behind your head until you feel the stretch. Press straight up and squeeze."}
+    id:"glutes-arms", name:"Full Body", tag:"Workout C", emoji:"✨",
+    videoBlock:true,
+    // Full Body Warm-up: Corbin is re-editing it. Paste the new YouTube ID here when it's ready.
+    warmup:{ name:"Full Body Warm-up", videoId:"", seconds:300, equipment:"Mat, long band",
+      moves:["360 breathing 5 breaths","Cat-cow x8","Inchworm to plank x4","Squat to overhead reach x8","Reverse lunge with reach x5/side","Band pull-apart x12","Glute bridge x10"] },
+    phases:[
+      { fromWeek:1, toWeek:4, exercises:[
+        {id:"fb1a",name:"Dumbbell Deadlift",     videoId:"HBc1_6dpsoE", reps:"10",     rest:"45-60", tempo:"3-1-1", equipment:"2 dumbbells", swap:"No DB: band deadlift. Neither: hip hinge with 3-sec lowering", note:"Dumbbells start at your feet with a flat back. Drive hips forward to stand."},
+        {id:"fb1b",name:"Reverse Lunge",         videoId:"BihN15u1WrA", reps:"8ea",    rest:"45-60", tempo:"3-1-1", equipment:"Bodyweight or 2 dumbbells", swap:"Bodyweight", note:"Step back softly, back knee lowers under your hip."},
+        {id:"fb1c",name:"Band Lat Pulldown",     videoId:"pHfhJo13-hk", reps:"12",     rest:"45-60", tempo:"3-1-1", equipment:"Long band anchored high", swap:"No band: prone lat pull, arms slide from Y to W", note:"Kneeling. Pull elbows down toward your ribs."},
+        {id:"fb1d",name:"Push-up",               videoId:"nkbAv87El78", reps:"8-10",   rest:"45-60", tempo:"3-1-1", equipment:"Mat or couch", swap:"Incline as needed", note:"Use the same level as your Upper Body day."},
+        {id:"fb1e",name:"Suitcase Carry March",  videoId:"RPhgCeNHgHQ", reps:"30s ea", rest:"45-60", equipment:"1 dumbbell", swap:"No DB: loaded backpack or water jug", note:"Hips stay level. Don't lean toward the weight."}
+      ] },
+      { fromWeek:5, toWeek:8, exercises:[
+        {id:"fb5a",name:"Suitcase Deadlift",           videoId:"-4qRzfgvXFA", reps:"8ea",  rest:"45-60", tempo:"3-1-1", equipment:"1 dumbbell", swap:"No DB: band. Neither: single-leg RDL", note:"Shoulders stay level as you hinge."},
+        {id:"fb5b",name:"Reverse Lunge to Knee Drive", videoId:"eRDLEdzDczI", reps:"8ea",  rest:"45-60", tempo:"3-1-1", equipment:"Bodyweight or 2 dumbbells", swap:"Bodyweight", note:"Drive the back knee up as you stand."},
+        {id:"fb5c",name:"Band Lat Pulldown with Hold", videoId:"aU6QNUqxr0s", reps:"12",   rest:"45-60", tempo:"3-1-1", equipment:"Long band anchored high", swap:"No band: prone swimmer", note:"Half-kneeling. Hold at the bottom before you return."},
+        {id:"fb5d",name:"Farmer March",                videoId:"DLk8QXAs-RA", reps:"40s",  rest:"45-60", equipment:"2 dumbbells", swap:"No DB: loaded backpack", note:"Tall posture, march slowly with control."}
+      ] }
     ],
-    abs:[
-      {id:"gaa1",name:"Pulley Ab Crunch",                      videoId:"gCkWBWsqW5s",          sets:3,reps:"15",   rest:45, note:"Kneel facing the cable. Rope at the back of your neck. Crunch down with your abs - not your hip flexors. Round your spine on the way down. Slow return."}
-    ]
+    finisher:{ name:"Ab Finisher 3", videoId:"WJ6lQsZ4H4Y", seconds:136, rounds:2, exercises:[
+      {id:"fbab1",name:"Band Pallof Press",     reps:"8ea",   rest:"-", equipment:"Long band at chest height", swap:"No band: plank with arm reach x6/side", note:"Hips stay square as your arms press out."},
+      {id:"fbab2",name:"Bird Dog, 3-sec Hold",  reps:"5ea",   rest:"-", equipment:"Mat", note:"Reach long and hold 3 seconds each rep."},
+      {id:"fbab3",name:"Side Plank",            reps:"20s ea",rest:"-", equipment:"Mat", swap:"From knees", note:"Hips stacked and lifted."},
+      {id:"fbab4",name:"Hollow Hold, Tucked",   reps:"15s",   rest:"-", equipment:"Mat", swap:"Hands under hips", note:"Low back stays down on the mat."}
+    ] }
   }
 ];
 
@@ -1065,8 +1079,9 @@ const PROGRAMS = [
     subtitle: "Build the base. Own the movement.",
     totalWeeks: 8,
     workouts: WORKOUTS_BLOCK1,
+    completeVideo: { videoId: "oGk4V_x3ZNc", title: "Foundation Complete" },
     welcomeVideo: {
-      videoId: "Yk6UhckK3T8",
+      videoId: "UP6vf1oKLmc",
       title: "Welcome to Endura Rise Foundation Block",
       sub: "Watch this before you start. Everything you need to know about the next 8 weeks."
     },
@@ -1121,7 +1136,7 @@ function resolveWorkout(w, week) {
     phaseLabel: phaseLabel(p), weekNote: PHASE_NOTES[wk] || "",
     warmup: { videoId: w.warmup.videoId, seconds: w.warmup.seconds, title: w.warmup.name,
       sub: "Follow along with the video, then start your workout.", equipment: w.warmup.equipment, moves: w.warmup.moves },
-    phaseVideo: { id: "pv-" + w.id, name: p.name, videoId: p.videoId, seconds: p.seconds, step: "Watch first · " + phaseLabel(p) },
+    introVideo: p.intro ? { id: "iv-" + w.id, name: w.name + " · Introduction", videoId: p.intro.videoId, seconds: p.intro.seconds, step: "Start here · " + phaseLabel(p) } : null,
     finisherVideo: { id: "fv-" + w.id, name: w.finisher.name, videoId: w.finisher.videoId, seconds: w.finisher.seconds, step: w.finisher.rounds + " rounds" },
     exercises: withSets(p.exercises),
     abs: withSets(w.finisher.exercises, w.finisher.rounds)
@@ -2406,7 +2421,8 @@ function renderSession() {
   var w = activeWorkout;
   document.getElementById("sessionTitle").textContent = w.name;
   document.getElementById("sessionSub").textContent = w.tag + (w.videoBlock ? " - " + w.phaseLabel : "") + " - Warm-Up then " + w.exercises.length + " lifts + abs";
-  var mainHTML = (w.videoBlock ? videoCardHTML(w.phaseVideo, "Kim demonstrates every move. Watch it, then log your sets below." + (w.weekNote ? "<br><b>" + w.weekNote + "</b>" : "")) : "") +
+  var mainHTML = (w.introVideo ? videoCardHTML(w.introVideo, w.weekNote ? "<b>" + w.weekNote + "</b>" : "") :
+      (w.weekNote ? '<div class="ex-card"><div class="ex-body"><div class="ex-note" style="font-style:normal;margin:0;"><b>' + w.weekNote + '</b></div></div></div>' : "")) +
     w.exercises.map(function(ex,i){ return exCardHTML(ex,i,w.exercises.length,"Lift"); }).join("");
   var absHTML = '<div class="abs-section"><div class="abs-title">' + (w.videoBlock ? w.finisherVideo.name : 'Core Finisher') + '</div>' +
     (w.videoBlock ? videoCardHTML(w.finisherVideo, "Watch it, then log each round below.") : "") +
@@ -2502,6 +2518,7 @@ function exCardHTML(ex, i, total, label) {
   }).join("");
   return '<div class="ex-card" id="ec-' + ex.id + '">' + (ex.videoId === undefined ? '' :
     '<div class="vid-box"><div class="vid-placeholder" id="vp-' + ex.id + '" onclick="loadVid(\'' + ex.id + '\',\'' + ex.videoId + '\')"><div class="vid-play">&#9654;</div><div class="vid-hint">Tap for demo</div></div><div id="vd-' + ex.id + '" style="display:none;position:absolute;inset:0;"></div></div>') +
+    (ex.altVideo ? '<div style="padding:10px 14px 0;"><button class="wu-btn" onclick="loadVid(\'' + ex.id + '\',\'' + ex.altVideo.videoId + '\')">&#9654; Watch ' + ex.altVideo.label.toLowerCase() + '</button></div>' : '') +
     '<div class="ex-body"><div class="ex-num">' + label + ' ' + (i+1) + ' of ' + total + '</div><div class="ex-name">' + ex.name + '</div>' +
     '<div class="ex-specs"><div class="spec-item"><div class="spec-v">' + ex.sets + '</div><div class="spec-k">Sets</div></div><div class="spec-item"><div class="spec-v">' + ex.reps + '</div><div class="spec-k">Reps</div></div><div class="spec-item"><div class="spec-v">' + (ex.rest === "-" ? "-" : ex.rest + 's') + '</div><div class="spec-k">Rest</div></div>' + (ex.tempo ? '<div class="spec-item"><div class="spec-v">' + ex.tempo + '</div><div class="spec-k">Tempo</div></div>' : '') + '</div>' +
     (exerciseEquipment(ex) ? '<div class="ex-equip"><span class="ex-equip-k">Equipment</span><span class="ex-equip-v">' + exerciseEquipment(ex) + '</span></div>' : '') +
@@ -2627,9 +2644,12 @@ function showCompletionScreen() {
     '<div class="cs-card"><div class="cs-val">' + totalSets + '</div><div class="cs-lbl">Total Sets</div></div>' +
     '<div class="cs-card"><div class="cs-val">' + prog.totalWeeks + '</div><div class="cs-lbl">Weeks</div></div>' +
     '<div class="cs-card"><div class="cs-val">' + liftsLogged + '</div><div class="cs-lbl">Lifts Logged</div></div>';
-  document.getElementById("newProgramSlot").innerHTML = next
+  var cv = prog.completeVideo;
+  var cvHTML = cv && cv.videoId ? '<div style="position:relative;width:100%;max-width:360px;margin:0 auto 16px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;">' +
+    '<div class="vid-placeholder" id="vp-cv" onclick="loadVid(\'cv\',\'' + cv.videoId + '\')"><div class="vid-play">&#9654;</div><div class="vid-hint">Tap to watch</div></div><div id="vd-cv" style="display:none;position:absolute;inset:0;"></div></div>' : "";
+  document.getElementById("newProgramSlot").innerHTML = cvHTML + (next
     ? '<div class="new-program-card" onclick="loadNewProgram(\'' + next.id + '\')"><div class="np-tag">New Program Available</div><div class="np-name">' + next.name + '</div><div class="np-meta">' + next.subtitle + ' - ' + next.totalWeeks + ' weeks</div><div class="np-arrow">&#8250;</div></div>'
-    : '<div style="font-size:18px;color:var(--muted);text-align:center;padding:10px 0;">More programs coming soon.</div>';
+    : '<div style="font-size:18px;color:var(--muted);text-align:center;padding:10px 0;">' + (cv ? 'Next up: the Strength Block. Coming soon.' : 'More programs coming soon.') + '</div>');
   document.getElementById("completeScreen").classList.add("open");
 }
 
@@ -2656,6 +2676,7 @@ function markCompletionSeen() {
 function dismissCompletion() {
   markCompletionSeen();
   document.getElementById("completeScreen").classList.remove("open");
+  var vd = document.getElementById("vd-cv"); if (vd) vd.innerHTML = "";
 }
 
 // Start the same block again from Week 1 (past workouts stay in Progress history)
@@ -2685,23 +2706,6 @@ function renderCoachTab() {
 
 // ── EQUIPMENT per exercise (fill in from Kim's list; blank = hidden) ──
 var EQUIPMENT = {
-  hc1: "2 medium- to heavy-weight dumbbells",
-  hc2: "2 light- to medium-weight dumbbells",
-  hc3: "2 medium- to heavy-weight dumbbells",
-  hc4: "2 light-weight dumbbells",
-  hc5: "1 exercise floor mat, 1 large exercise ball",
-  hc6: "2 D-handles on a cable/pulley machine; substitute with bands if you don’t have access to a cable/pulley machine",
-  hca1: "Exercise floor mat",
-  ga1: "2 light- to medium-weight dumbbells",
-  ga2: "Exercise floor mat, 1 loop band",
-  ga3: "2 light-weight dumbbells",
-  ga4: "2 ankle straps on a cable/pulley machine; substitute with a loop band if you don’t have access to a cable/pulley machine",
-  ga5: "1 light barbell plate; substitute with a light dumbbell if needed",
-  ga6: "1 loop band",
-  ga7: "2 light-weight dumbbells",
-  ga8: "2 light- to medium-weight dumbbells",
-  ga9: "1 medium-weight dumbbell",
-  gaa1: "1 exercise floor mat, 1 triceps rope on a cable/pulley machine; substitute with a band if you don’t have access to a cable/pulley machine"
 };
 function exerciseEquipment(ex) {
   return (ex && (ex.equipment || EQUIPMENT[ex.id])) || "";
