@@ -226,6 +226,13 @@ html,body{height:100%;position:relative;background:var(--ink);color:var(--cream)
 .paygate-feat{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px;color:var(--cream);}
 .paygate-feat-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
 .paygate-btn{width:100%;background:var(--gold);border:none;border-radius:10px;padding:14px;font-family:'Jost',sans-serif;font-size:18px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;margin-bottom:12px;}
+.pg-plans{display:none;gap:10px;margin-bottom:14px;}
+.pg-plans.show{display:flex;}
+.pg-plan{flex:1;background:none;border:1px solid var(--border2);border-radius:10px;padding:10px 8px;cursor:pointer;font-family:'Jost',sans-serif;color:var(--cream);text-align:center;}
+.pg-plan.active{border:2px solid var(--gold);background:var(--gold-dim);}
+.pg-plan-name{display:block;font-size:16px;letter-spacing:.12em;text-transform:uppercase;}
+.pg-plan-price{display:block;font-size:18px;font-weight:500;margin-top:2px;}
+.pg-plan-save{display:block;font-size:14px;color:var(--gold);margin-top:2px;min-height:17px;}
 .paygate-logout{background:none;border:none;font-size:17px;color:var(--muted);cursor:pointer;letter-spacing:.1em;text-transform:uppercase;padding:8px;}
 
 /* ── USER PILL (top-right of header) ────────────────────── */
@@ -674,7 +681,7 @@ html[data-theme="dark"] #legalDocBody h3, html[data-theme="dark"] #legalDocBody 
     <div class="paygate-title">Start Your Free Trial</div>
     <div class="paygate-sub">Get 14 days of full access to all workouts, habit tracking, and progress tools.</div>
     <div class="paygate-price">Free</div>
-    <div class="paygate-per">for 14 days, then $20 per month</div>
+    <div class="paygate-per" id="payPer">for 14 days, then $20 per month</div>
    </div>
    <div class="pg-right">
     <div class="paygate-features">
@@ -686,8 +693,17 @@ html[data-theme="dark"] #legalDocBody h3, html[data-theme="dark"] #legalDocBody 
     <!-- ── 🔧 REPLACE href with your Stripe Payment Link ── -->
     <!-- Get it from: Stripe Dashboard → Payment Links → Create -->
     <!-- Append ?prefilled_email= to pre-fill the user's email -->
+    <!-- Monthly / Annual choice (stays hidden until ANNUAL_LINK is set in goToStripe's script) -->
+    <div class="pg-plans" id="planPicker">
+      <button type="button" class="pg-plan active" id="planMonthly" onclick="selectPlan('monthly')">
+        <span class="pg-plan-name">Monthly</span><span class="pg-plan-price">$20/month</span><span class="pg-plan-save"></span>
+      </button>
+      <button type="button" class="pg-plan" id="planAnnual" onclick="selectPlan('annual')">
+        <span class="pg-plan-name">Annual</span><span class="pg-plan-price">$200/year</span><span class="pg-plan-save">Save $40</span>
+      </button>
+    </div>
     <button class="paygate-btn" id="stripeBtn" onclick="goToStripe()">Start Free Trial</button>
-    <p style="font-size:17px;color:var(--muted);margin:0 0 10px;line-height:1.5;"><strong>14 days free, then $20/month.</strong> A card is required to start. Cancel before your trial ends and you won't be charged. Auto-renews monthly until canceled. Cancel anytime under Manage subscription in the Account tab. See <a href="#" data-legal="terms" style="color:var(--gold);">Terms of Service</a>.</p>
+    <p style="font-size:17px;color:var(--muted);margin:0 0 10px;line-height:1.5;"><strong id="payTermsPrice">14 days free, then $20/month.</strong> A card is required to start. Cancel before your trial ends and you won't be charged. <span id="payRenewText">Auto-renews monthly until canceled.</span> Cancel anytime under Manage subscription in the Account tab. See <a href="#" data-legal="terms" style="color:var(--gold);">Terms of Service</a>.</p>
 
     <button type="button" class="paygate-logout" style="margin-bottom:0;" onclick="toggleAccessCodeField()" id="accessCodeToggleBtn">Have a free access code?</button>
     <div id="accessCodeWrap" style="display:none;margin-top:12px;text-align:left;">
@@ -1257,7 +1273,7 @@ async function doSignUp() {
         legalAcceptance: {
           acceptedAt: new Date().toISOString(),
           disclaimerVersion: "June 25, 2026",
-          termsVersion: "October 6, 2026",
+          termsVersion: "December 18, 2026",
           privacyVersion: "June 25, 2026"
         }
       }
@@ -1293,14 +1309,41 @@ function showPaymentGate(email) {
   document.getElementById("paymentGate").classList.add("open");
 }
 
+// ── Stripe Payment Links ─────────────────────────────────────
+// MONTHLY: $20/month, 14-day free trial
+var MONTHLY_LINK = "https://buy.stripe.com/eVq4gz8Rr6Qud8W6BxgEg04";
+// ANNUAL: $200/year, 14-day free trial.
+// 🔧 Paste the annual Payment Link between the quotes. While it is empty,
+//    the Monthly/Annual choice stays hidden and everyone gets the monthly link.
+var ANNUAL_LINK = "https://buy.stripe.com/cNi3cv6Jj6Qued0aRNgEg08";
+var _selectedPlan = "monthly";
+
+var PLAN_TEXT = {
+  monthly: { per: "for 14 days, then $20 per month", price: "14 days free, then $20/month.", renew: "Auto-renews monthly until canceled." },
+  annual:  { per: "for 14 days, then $200 per year", price: "14 days free, then $200/year.", renew: "Auto-renews yearly until canceled." }
+};
+
+function selectPlan(plan) {
+  if (plan === "annual" && !ANNUAL_LINK) plan = "monthly";
+  _selectedPlan = plan;
+  document.getElementById("planMonthly").classList.toggle("active", plan === "monthly");
+  document.getElementById("planAnnual").classList.toggle("active", plan === "annual");
+  var t = PLAN_TEXT[plan];
+  document.getElementById("payPer").textContent = t.per;
+  document.getElementById("payTermsPrice").textContent = t.price;
+  document.getElementById("payRenewText").textContent = t.renew;
+}
+
+(function initPlanPicker() {
+  var picker = document.getElementById("planPicker");
+  if (picker && ANNUAL_LINK) picker.classList.add("show");
+})();
+
 function goToStripe() {
   var user  = window._currentUser;
   var email = user ? encodeURIComponent(user.email) : "";
-  // ── 🔧 REPLACE with your Stripe Payment Link ────────────
-  // Steps: Stripe Dashboard → Payment Links → + New Link
-  //        Set price to $20/mo, copy the link, paste below
-  var stripeLink = "https://buy.stripe.com/eVq4gz8Rr6Qud8W6BxgEg04?prefilled_email=" + email;  // 14-day free trial link
-  // ─────────────────────────────────────────────────────────
+  var base  = (_selectedPlan === "annual" && ANNUAL_LINK) ? ANNUAL_LINK : MONTHLY_LINK;
+  var stripeLink = base + "?prefilled_email=" + email;
   window.open(stripeLink, "_blank");
   document.getElementById("payErr").textContent =
     "After starting your trial, return to this app and it will unlock automatically.";
@@ -2896,17 +2939,17 @@ var LEGAL_CONTENT = {
   },
   terms: {
     title: "Terms of Service",
-    html: `<p style='font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:14px;'>Last updated: October 6, 2026</p>
+    html: `<p style='font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:14px;'>Last updated: December 18, 2026</p>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'>These Terms of Service ("Terms") form a binding agreement between you and DKL Companies LLC d/b/a The Endura Method ("Endura," "we," "our," or "us") and govern your access to and use of the Endura mobile application, the website endura-method.com, and all related content, programs, and services (the "Service"). By creating an account, subscribing, or using the Service, you agree to these Terms. If you do not agree, do not use the Service.</p>
 <h3 style='font-size:18px;font-weight:700;color:#2a2218;margin:16px 0 6px;'>1. Eligibility</h3>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'>You must be at least 18 years old (or the age of majority where you live) to create an account and subscribe. By using the Service you represent that you meet this requirement and that the information you provide is accurate and current.</p>
 <h3 style='font-size:18px;font-weight:700;color:#2a2218;margin:16px 0 6px;'>2. Your Account</h3>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'>You are responsible for keeping your login credentials confidential and for all activity under your account. Notify us promptly at team@endura-method.com of any unauthorized use. You may not share your account or transfer it to anyone else.</p>
 <h3 style='font-size:18px;font-weight:700;color:#2a2218;margin:16px 0 6px;'>3. Subscriptions, Billing, and Automatic Renewal</h3>
-<p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:6px;'><strong>Free trial.</strong> New subscribers receive a 14-day free trial. A valid payment method is required to start the trial. If you do not cancel before the trial ends, your payment method will be charged the subscription fee when the trial ends and each month after until you cancel.</p>
-<p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:6px;'><strong>Fees.</strong> After the free trial, access to the Service requires a paid subscription of $20 per month (or the then-current price shown at sign-up), plus any applicable taxes.</p>
+<p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:6px;'><strong>Free trial.</strong> New subscribers receive a 14-day free trial. A valid payment method is required to start the trial. If you do not cancel before the trial ends, your payment method will be charged the subscription fee when the trial ends and at the start of each billing period after that (each month for monthly plans, each year for annual plans) until you cancel.</p>
+<p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:6px;'><strong>Fees.</strong> After the free trial, access to the Service requires a paid subscription, billed either monthly at $20 per month or annually at $200 per year (or the then-current price shown at sign-up), plus any applicable taxes.</p>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:6px;'><strong>Authorization.</strong> By subscribing, you authorize us and our third-party payment processor (Stripe) to charge your selected payment method the recurring fee.</p>
-<p style='font-size:18px;font-weight:700;color:#2a2218;line-height:1.7;margin-bottom:6px;'>AUTOMATIC RENEWAL. YOUR SUBSCRIPTION AUTOMATICALLY RENEWS EACH MONTH, AND YOUR PAYMENT METHOD WILL BE CHARGED THE THEN-CURRENT FEE, UNTIL YOU CANCEL.</p>
+<p style='font-size:18px;font-weight:700;color:#2a2218;line-height:1.7;margin-bottom:6px;'>AUTOMATIC RENEWAL. YOUR SUBSCRIPTION AUTOMATICALLY RENEWS AT THE END OF EACH BILLING PERIOD (EACH MONTH FOR MONTHLY PLANS, EACH YEAR FOR ANNUAL PLANS), AND YOUR PAYMENT METHOD WILL BE CHARGED THE THEN-CURRENT FEE, UNTIL YOU CANCEL. FOR ANNUAL PLANS, WE WILL EMAIL YOU A REMINDER BEFORE EACH RENEWAL.</p>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:6px;'><strong>Cancellation.</strong> You may cancel at any time through Manage subscription in the app (or, for app-store purchases, through your app-store account). Cancellation takes effect at the end of the current billing period, and you keep access until then. If you cancel during your free trial, you will not be charged.</p>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:6px;'><strong>Price changes.</strong> We may change subscription pricing on prospective notice; any change takes effect at your next renewal.</p>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'><strong>App-store purchases.</strong> If you subscribe through the Apple App Store or Google Play, billing, renewal, and cancellation are handled by that store under its terms, and you must manage or cancel through your store account.</p>
