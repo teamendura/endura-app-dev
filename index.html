@@ -230,6 +230,8 @@ html,body{height:100%;position:relative;background:var(--ink);color:var(--cream)
 .pg-plans.show{display:flex;}
 .pg-plan{flex:1;background:none;border:1px solid var(--border2);border-radius:10px;padding:10px 8px;cursor:pointer;font-family:'Jost',sans-serif;color:var(--cream);text-align:center;}
 .pg-plan.active{border:2px solid var(--gold);background:var(--gold-dim);}
+.pg-plan:focus{outline:none;}
+.pg-plan:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
 .pg-plan-name{display:block;font-size:16px;letter-spacing:.12em;text-transform:uppercase;}
 .pg-plan-price{display:block;font-size:18px;font-weight:500;margin-top:2px;}
 .pg-plan-save{display:block;font-size:14px;color:var(--gold);margin-top:2px;min-height:17px;}
