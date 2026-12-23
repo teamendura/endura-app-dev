@@ -69,6 +69,7 @@ async function checkAndRouteUser(user) {
     document.getElementById("paymentGate").classList.remove("open");
     return;
   }
+  if (window.claimCommunityFromLink) window.claimCommunityFromLink(user);
   // Always re-fetch from Firestore (bypasses cache)
   const userDoc = await getDoc(doc(db, "users", user.uid));
   const data = userDoc.exists() ? userDoc.data() : {};
@@ -90,6 +91,7 @@ async function checkAndRouteUser(user) {
       window._appBooted = true;
     }
     if (window.loadAnnouncements) window.loadAnnouncements();
+    if (window.loadCommunityWelcome) window.loadCommunityWelcome();
   } else {
     window._currentUser = user;
     document.getElementById("loginScreen").style.display = "none";
@@ -127,6 +129,7 @@ document.addEventListener("visibilitychange", async () => {
     }
     // Check for new notifications whenever the app comes back into view
     if (document.getElementById("appShell").style.display === "flex" && window.loadAnnouncements) window.loadAnnouncements();
+    if (document.getElementById("appShell").style.display === "flex" && window.loadCommunityWelcome) window.loadCommunityWelcome();
   }
 });
 </script>
@@ -1275,7 +1278,7 @@ async function doSignUp() {
         legalAcceptance: {
           acceptedAt: new Date().toISOString(),
           disclaimerVersion: "June 25, 2026",
-          termsVersion: "December 18, 2026",
+          termsVersion: "December 22, 2026",
           privacyVersion: "June 25, 2026"
         }
       }
@@ -1771,6 +1774,71 @@ function closeAnnouncement(e) {
   document.getElementById("annModal").classList.remove("open");
   renderAnnouncementList();
   setTimeout(showNextAnnouncement, 300);
+}
+
+// ── GIGI'S COMMUNITY: a welcome video pop-up only Gigi's group sees ──
+// Members are listed in Firestore under gigiMembers/{email} (added in the coach
+// portal, or automatically when someone signs up through the ?c=gigi link).
+// The pop-up's title, message and video come from communityConfig/gigi.
+var COMMUNITY_ID = "gigi";
+(function captureCommunityLink() {
+  try {
+    var c = new URLSearchParams(window.location.search).get("c");
+    if (c && c.toLowerCase() === COMMUNITY_ID) localStorage.setItem("enduraCommunity", COMMUNITY_ID);
+  } catch(e) {}
+})();
+
+window.claimCommunityFromLink = async function(user) {
+  var fb = window._fbModules;
+  if (!fb || !user || !user.email || !window._enduraDb) return;
+  var fromLink = null;
+  try { fromLink = localStorage.getItem("enduraCommunity"); } catch(e) {}
+  if (fromLink !== COMMUNITY_ID) return;
+  var email = user.email.toLowerCase();
+  try {
+    var ref = fb.doc(window._enduraDb, "gigiMembers", email);
+    var snap = await fb.getDoc(ref);
+    if (!snap.exists()) await fb.setDoc(ref, { source: "link", addedAt: new Date().toISOString() });
+    try { localStorage.removeItem("enduraCommunity"); } catch(e) {}
+  } catch(e) { console.warn("Community link claim failed:", e); }
+};
+
+var COMMUNITY = { checking: false };
+window.loadCommunityWelcome = async function() {
+  var fb = window._fbModules, user = window._currentUser;
+  if (COMMUNITY.checking || !fb || !user || !user.email || !window._enduraDb) return;
+  if (S.seenCommunityWelcome && S.seenCommunityWelcome[COMMUNITY_ID]) return;
+  COMMUNITY.checking = true;
+  try {
+    var member = await fb.getDoc(fb.doc(window._enduraDb, "gigiMembers", user.email.toLowerCase()));
+    if (!member.exists()) return;
+    var cfgSnap = await fb.getDoc(fb.doc(window._enduraDb, "communityConfig", COMMUNITY_ID));
+    if (!cfgSnap.exists()) return;
+    var cfg = cfgSnap.data();
+    if (cfg.active === false || !cfg.videoId) return; // nothing to show until the video is added
+    // Wait for the Foundation welcome video and any notification to close first
+    var tries = 0;
+    (function waitThenShow() {
+      var wm = document.getElementById("welcomeModal");
+      var busy = (wm && wm.classList.contains("open")) || (typeof ANN !== "undefined" && ANN.showing);
+      if (busy && tries++ < 400) { setTimeout(waitThenShow, 1500); return; }
+      openCommunityWelcome(cfg);
+    })();
+  } catch(e) { console.warn("Community welcome check failed:", e); }
+  finally { COMMUNITY.checking = false; }
+};
+
+function openCommunityWelcome(cfg) {
+  if (!S.seenCommunityWelcome) S.seenCommunityWelcome = {};
+  if (S.seenCommunityWelcome[COMMUNITY_ID]) return;
+  S.seenCommunityWelcome[COMMUNITY_ID] = new Date().toISOString();
+  save();
+  document.getElementById("welcomeModalTag").textContent = "GIGI'S GROUP";
+  document.getElementById("welcomeModalTitle").textContent = cfg.title || "Welcome, Gigi's group!";
+  document.getElementById("welcomeModalSub").textContent = cfg.message || "";
+  document.getElementById("welcomeModalVideo").innerHTML =
+    '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(cfg.videoId) + '?rel=0&modestbranding=1" allow="autoplay;fullscreen" allowfullscreen></iframe>';
+  document.getElementById("welcomeModal").classList.add("open");
 }
 
 function visibleAnnouncements() { return ANN.items.filter(function(a){ return !annHidden(a.id); }); }
@@ -2941,7 +3009,7 @@ var LEGAL_CONTENT = {
   },
   terms: {
     title: "Terms of Service",
-    html: `<p style='font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:14px;'>Last updated: December 18, 2026</p>
+    html: `<p style='font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:14px;'>Last updated: December 22, 2026</p>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'>These Terms of Service ("Terms") form a binding agreement between you and DKL Companies LLC d/b/a The Endura Method ("Endura," "we," "our," or "us") and govern your access to and use of the Endura mobile application, the website endura-method.com, and all related content, programs, and services (the "Service"). By creating an account, subscribing, or using the Service, you agree to these Terms. If you do not agree, do not use the Service.</p>
 <h3 style='font-size:18px;font-weight:700;color:#2a2218;margin:16px 0 6px;'>1. Eligibility</h3>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'>You must be at least 18 years old (or the age of majority where you live) to create an account and subscribe. By using the Service you represent that you meet this requirement and that the information you provide is accurate and current.</p>
@@ -2956,7 +3024,7 @@ var LEGAL_CONTENT = {
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:6px;'><strong>Price changes.</strong> We may change subscription pricing on prospective notice; any change takes effect at your next renewal.</p>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'><strong>App-store purchases.</strong> If you subscribe through the Apple App Store or Google Play, billing, renewal, and cancellation are handled by that store under its terms, and you must manage or cancel through your store account.</p>
 <h3 style='font-size:18px;font-weight:700;color:#2a2218;margin:16px 0 6px;'>4. Refunds</h3>
-<p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'>Except where required by law, fees are non-refundable, and there are no refunds or credits for partial billing periods. If you subscribed through an app store, refund requests are handled by that store under its policies.</p>
+<p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'><strong>Annual plans.</strong> If you are charged for an annual plan, you may request a full refund within 14 days of that charge by emailing team@endura-method.com. After 14 days, the annual fee is non-refundable. <strong>Monthly plans.</strong> Monthly fees are non-refundable. Except as stated above or where required by law, there are no refunds or credits for partial billing periods. If you subscribed through an app store, refund requests are handled by that store under its policies.</p>
 <h3 style='font-size:18px;font-weight:700;color:#2a2218;margin:16px 0 6px;'>5. License to Use</h3>
 <p style='font-size:18px;color:#5a5040;line-height:1.7;margin-bottom:14px;'>Subject to these Terms, we grant you a limited, personal, non-exclusive, non-transferable, revocable license to access and use the Service and Content for your own personal, non-commercial use.</p>
 <h3 style='font-size:18px;font-weight:700;color:#2a2218;margin:16px 0 6px;'>6. Restrictions</h3>

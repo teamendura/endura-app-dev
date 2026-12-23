@@ -421,6 +421,47 @@
   </div>
 
   <div id="notif-list"><div class="loading">Loading notifications…</div></div>
+
+  <div class="section-label" style="margin-top:3rem;">Gigi's community</div>
+  <p style="font-size:13px;color:#9ab89f;margin:-0.5rem 0 1.25rem;">A welcome video pop-up that only Gigi's group sees, once per person, the next time they open the app. It stays off until a video link is saved.</p>
+
+  <div class="add-user-form" style="flex-direction:column;align-items:stretch;">
+    <div class="form-group">
+      <label for="gigi-title">Pop-up title</label>
+      <input type="text" id="gigi-title" maxlength="80" placeholder="e.g. Welcome, Gigi's group!" />
+    </div>
+    <div class="form-group">
+      <label for="gigi-message">Message under the video</label>
+      <textarea id="gigi-message" rows="3" maxlength="600" placeholder="e.g. Because you're part of Gigi's group, you'll get your own block with your own videos." style="width:100%;box-sizing:border-box;font-family:inherit;"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="gigi-video">YouTube video link</label>
+      <input type="text" id="gigi-video" placeholder="e.g. https://youtu.be/abc123XYZ00" />
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <button class="btn-add" id="gigi-save-btn" onclick="saveGigiWelcome()">Save pop-up</button>
+      <span id="gigi-status" style="font-size:12px;color:#6b8f72;">Loading…</span>
+    </div>
+  </div>
+
+  <div class="add-user-form">
+    <div class="form-group">
+      <label for="gigi-email">Member's app email</label>
+      <input type="email" id="gigi-email" placeholder="e.g. anna@example.com" />
+    </div>
+    <div class="form-group">
+      <label for="gigi-name">Name (for your reference)</label>
+      <input type="text" id="gigi-name" placeholder="e.g. Anna Reger" />
+    </div>
+    <button class="btn-add" id="gigi-add-btn" onclick="addGigiMember()">+ Add member</button>
+  </div>
+  <p style="font-size:12px;color:#6b8f72;margin:-1.5rem 0 1rem;">New members can also join through this sign-up link, which adds them automatically:</p>
+  <div class="code-card" style="margin-bottom:1.25rem;">
+    <div class="code-main"><div class="code-value" id="gigi-link" style="font-size:13px;">https://teamendura.github.io/endura-app/?c=gigi</div></div>
+    <button class="code-copy-btn" onclick="copyGigiLink()">Copy</button>
+  </div>
+
+  <div id="gigi-list"><div class="loading">Loading members…</div></div>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -485,6 +526,8 @@
     listenToAthletes();
     listenToAccessCodes();
     listenToNotifications();
+    loadGigiWelcomeSettings();
+    listenToGigiMembers();
   });
 
   // ── Real-time listener on the coach's athlete list ──
@@ -797,6 +840,121 @@
       document.getElementById("notif-list").innerHTML = '<div class="empty-state"><p>Couldn\'t load notifications. Check the Firestore rules for announcements.</p></div>';
     });
   }
+
+  // ── Gigi's community: welcome pop-up settings + member list ──
+  // Members live in gigiMembers/{lowercased email}; the app checks only the
+  // signed-in person's own email, so the list itself stays private.
+  function youtubeId(input) {
+    const v = (input || "").trim();
+    const m = v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
+    if (m) return m[1];
+    return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : null;
+  }
+
+  async function loadGigiWelcomeSettings() {
+    const status = document.getElementById("gigi-status");
+    try {
+      const snap = await getDoc(doc(db, "communityConfig", "gigi"));
+      if (snap.exists()) {
+        const d = snap.data();
+        document.getElementById("gigi-title").value = d.title || "";
+        document.getElementById("gigi-message").value = d.message || "";
+        document.getElementById("gigi-video").value = d.videoUrl || "";
+        status.textContent = d.videoId ? "Pop-up is on for Gigi's group." : "Pop-up is off until a video link is saved.";
+      } else {
+        status.textContent = "Not set up yet. The pop-up stays off until a video link is saved.";
+      }
+    } catch (err) {
+      console.error(err);
+      status.textContent = "Couldn't load. Check the Firestore rules for communityConfig.";
+    }
+  }
+
+  window.saveGigiWelcome = async function() {
+    const title = document.getElementById("gigi-title").value.trim();
+    const message = document.getElementById("gigi-message").value.trim();
+    const videoUrl = document.getElementById("gigi-video").value.trim();
+    const videoId = videoUrl ? youtubeId(videoUrl) : null;
+    if (videoUrl && !videoId) { showToast("That doesn't look like a YouTube link. Please check it."); return; }
+    if (videoId && !confirm("Turn on the welcome pop-up for Gigi's group?\n\nMembers who haven't seen it yet will get it the next time they open the app.")) return;
+    const btn = document.getElementById("gigi-save-btn");
+    btn.disabled = true;
+    try {
+      await setDoc(doc(db, "communityConfig", "gigi"), {
+        title, message, videoUrl, videoId: videoId || null,
+        updatedAt: new Date().toISOString(),
+        updatedByEmail: auth.currentUser ? auth.currentUser.email : null
+      }, { merge: true });
+      document.getElementById("gigi-status").textContent = videoId ? "Pop-up is on for Gigi's group." : "Saved. The pop-up stays off until a video link is added.";
+      showToast("Pop-up saved");
+    } catch (err) {
+      console.error(err);
+      showToast("Couldn't save. Check the Firestore rules for communityConfig.");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  window.addGigiMember = async function() {
+    const emailEl = document.getElementById("gigi-email");
+    const nameEl = document.getElementById("gigi-name");
+    const email = emailEl.value.trim().toLowerCase();
+    const name = nameEl.value.trim();
+    if (!email || !email.includes("@") || email.includes("/") || email.includes(" ")) { showToast("Please enter the email they use for the app."); return; }
+    const btn = document.getElementById("gigi-add-btn");
+    btn.disabled = true;
+    try {
+      await setDoc(doc(db, "gigiMembers", email), {
+        name: name || null, source: "coach",
+        addedAt: new Date().toISOString(),
+        addedByEmail: auth.currentUser ? auth.currentUser.email : null
+      }, { merge: true });
+      emailEl.value = ""; nameEl.value = "";
+      showToast(`${name || email} added to Gigi's community`);
+    } catch (err) {
+      console.error(err);
+      showToast("Couldn't add. Check the Firestore rules for gigiMembers.");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  window.removeGigiMember = async function(email) {
+    if (!confirm(`Remove ${email} from Gigi's community?\n\nThey won't get the welcome pop-up.`)) return;
+    try { await deleteDoc(doc(db, "gigiMembers", email)); showToast("Member removed"); }
+    catch (err) { console.error(err); showToast("Couldn't remove. Please try again."); }
+  };
+
+  function listenToGigiMembers() {
+    const q = query(collection(db, "gigiMembers"), orderBy("addedAt", "desc"));
+    onSnapshot(q, (snap) => {
+      const listEl = document.getElementById("gigi-list");
+      if (snap.empty) { listEl.innerHTML = '<div class="empty-state"><p>No members added yet.</p></div>'; return; }
+      let html = `<div class="code-note" style="margin-bottom:8px;">${snap.size} member${snap.size === 1 ? "" : "s"}</div>`;
+      snap.forEach((docSnap) => {
+        const d = docSnap.data();
+        const email = docSnap.id;
+        const how = d.source === "link" ? "Joined via sign-up link" : "Added in portal";
+        html += `<div class="code-card">
+          <div class="code-main">
+            <div class="code-value" style="font-family:inherit;letter-spacing:0;">${escHtml(d.name || email)}</div>
+            <div class="code-note">${escHtml(d.name ? email : "")}${d.name ? " · " : ""}${how}</div>
+          </div>
+          <button class="code-copy-btn" onclick="removeGigiMember('${escHtml(email).replace(/'/g, "&#39;")}')">Remove</button>
+        </div>`;
+      });
+      listEl.innerHTML = html;
+    }, (err) => {
+      console.error(err);
+      document.getElementById("gigi-list").innerHTML = '<div class="empty-state"><p>Couldn\'t load members. Check the Firestore rules for gigiMembers.</p></div>';
+    });
+  }
+
+  window.copyGigiLink = function() {
+    const link = document.getElementById("gigi-link").textContent;
+    navigator.clipboard.writeText(link).then(() => showToast("Sign-up link copied"))
+      .catch(() => showToast("Couldn't copy. Copy it manually: " + link));
+  };
 
   // ── Helpers ──
   function defaultTiles() {
